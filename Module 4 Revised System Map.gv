@@ -29,6 +29,10 @@ emergency_care_delays [label="Emergency Care Delays"];
 nursing_workforce_availability [label="Nursing Workforce Availability"]; // Workforce
 health_it_interoperability [label="Health Information Technology Interoperability"]; // Infrastructure
 fee_for_service [label="Fee-for-Service Payment Prevalence"]; // Payment Models
+Additional Elements for B3
+transportation_missed_appointments [label="Transportation-Related Missed Appointments"];
+clinic_transportation_assistance [label="Clinic Transportation Assistance"];
+primary_care_attendance [label="Primary Care Appointment Attendance"];
 
 // Kelly - Elements 7-9
 transportation_access [label="Transportation Access"]; // Structural Determinants
@@ -67,8 +71,10 @@ emergency_care_delays -> ed_crowding [label="+ delay"];
   fee_for_service -> primary_capacity [label="+ delay"]; // Greater reliance on payment per service may encourage providers to maintain or expand billable visit volume, which can affect primary care capacity over time.
 
   // Kelly - Causal Links
-  transportation_access -> primary_capacity [label="+"]; // Greater transportation access can help patients attend scheduled primary care appointments, increasing the effective use of available visit capacity.
-  primary_capacity -> transportation_access [label="+ delay"]; // Expanding primary care services into more accessible locations could improve transportation access over time. This relationship needs further evidence.
+  transportation_missed_appointments -> clinic_transportation_assistance [label="+ delay"];
+  clinic_transportation_assistance -> transportation_access [label="+"];
+  transportation_access -> primary_care_attendance [label="+"];
+  primary_care_attendance -> transportation_missed_appointments [label="-"];
   federal_regulatory_requirements-> emergency_access [label="+"]; // Federal regulations such as EMTALA require covered emergency departments to provide medical screening and necessary stabilizing treatment. This relationship represents legal access obligations, not necessarily greater emergency department capacity.
   prescription_drug_spending -> drug_formulary_restrictions [label="+ delay"]; // When prescription drug spending increases, insurers may add more restrictions to help control costs.
   drug_formulary_restrictions -> prescription_drug_spending [label="-"]; // More restrictions can reduce spending on certain medications by limiting which drugs insurance plans cover.
@@ -147,34 +153,36 @@ subgraph cluster_R1 {
     // https://pubmed.ncbi.nlm.nih.gov/28233221/
   }
 
-  // R3 - Evelyn
-  subgraph cluster_R3 {
+  // B3 - Evelyn
+  subgraph cluster_B3 {
 
-    label="R3 Under Revision: Primary Care Access and Transportation";    
+    label="B3 Balancing: Transportation and Primary Care Attendance";
     style="rounded,dashed";
     color="gray40";
     fontname="Arial";
     fontsize=12;
 
-    primary_capacity;
+   transportation_missed_appointments;
+    clinic_transportation_assistance;
     transportation_access;
+    primary_care_attendance;
+}
 
-    // Our original R3 assumed that transportation access and primary care visit capacity reinforced each other.
-    // Research supports transportation as a barrier to attending healthcare appointments.
-    //
-    // Syed et al. (2013) reviewed 61 studies and found
-    // that transportation barriers were associated with
-    // missed appointments, delayed care, and difficulty accessing healthcare.
-    //
-    // We reconsidered the return connection from primary
-    // care visit capacity to transportation access because
-    // more appointments do not automatically create
-    // better transportation options.
-    //
-    // Research source:
-    // Syed, Gerber, and Sharp (2013).
-    // Traveling Towards Disease: Transportation Barriers to Health Care Access.
-    // https://pmc.ncbi.nlm.nih.gov/articles/PMC4265215/
+  //
+  // More transportation barriers can lead to missed appointments.
+  // Clinics may respond by offering transportation assistance.
+  // Transportation assistance can improve appointment attendance.
+  // Better attendance reduces missed appointments.
+  //
+  // This is a balancing loop because it has one negative arrow.
+  // The clinic response is conditional and needs further evidence.
+
+  // Research for B3
+  // Syed et al. (2013)
+  // https://pmc.ncbi.nlm.nih.gov/articles/PMC4265215/
+  //
+  // Transportation intervention review (2022)
+  // https://pmc.ncbi.nlm.nih.gov/articles/PMC9026972/
   }
 
  // R4 - Kelly

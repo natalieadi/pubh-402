@@ -58,6 +58,15 @@ ed_crowding -> emergency_care_delays [label="+"];
 emergency_care_delays -> ed_crowding [label="+ delay"];
 // Longer delays can keep patients in the emergency
 // department and contribute to continued overcrowding.
+// MODULE 5 - Natalie: R1 Research Review
+// Research supports the connection between ED crowding
+// and longer patient care delays.
+// Boarding delays can keep patients in the ED longer,
+// leaving fewer beds available for incoming patients.
+// We kept both positive arrows because these
+// relationships can reinforce overcrowding.
+// We clarified that boarding delays, rather than all
+// treatment delays, contribute to continued crowding.
 
   // Gabriela - Causal Links
   primary_care_clinician_supply -> primary_capacity [label="+"]; // More primary care clinicians can increase the number of patients who can be scheduled and seen.
@@ -115,6 +124,26 @@ subgraph cluster_R1 {
     // https://pmc.ncbi.nlm.nih.gov/articles/PMC6117060/
     // This review discusses ED crowding and care delays.
     // The return relationship still needs more evidence.
+// MODULE 5 - UPDATED RESEARCH FOR R1
+// Source 1: Emergency department crowding in the
+// modern era: A systematic review (2018-2025).
+// https://pmc.ncbi.nlm.nih.gov/articles/PMC13347001/
+// This review examines crowding, treatment delays,
+// and problems with patient flow.
+
+// Source 2: The impact of hospital boarding on
+// the emergency department waiting room.
+// https://pmc.ncbi.nlm.nih.gov/articles/PMC7593429/
+// This study examines the relationship between
+// ED boarding and patients waiting for care.
+// MODULE 5 - What I Improved
+// I kept my original R1 loop and both positive arrows.
+// I clarified that boarding delays can contribute
+// to continued ED crowding, rather than all care delays.
+// Remaining uncertainty:
+// More research is needed to establish whether
+// boarding delays directly increase ED crowding
+// in every hospital setting.
 }
 
 // R2 - Gabriela

@@ -117,7 +117,8 @@ admitted_boarding -> emergency_care_delays [label="+"]; // Admitted patients wai
 // Primary Care Connection to ED Demand
 
 primary_capacity -> ed_crowding [label="-"]; // Greater primary care capacity may reduce some avoidable ED visits by allowing patients to receive care outside the emergency department. This is an indirect relationship. The primary care connection is indirect because not all emergency department visits can be prevented through increased primary care access.
-
+// This is an indirect relationship because many ED visits are emergencies
+// or cannot be prevented through primary care access.
 
 // --- Loop callouts ---
 

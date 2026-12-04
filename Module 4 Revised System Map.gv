@@ -29,7 +29,7 @@ emergency_care_delays [label="Emergency Care Delays"];
 nursing_workforce_availability [label="Nursing Workforce Availability"]; // Workforce
 health_it_interoperability [label="Health Information Technology Interoperability"]; // Infrastructure
 fee_for_service [label="Fee-for-Service Payment Prevalence"]; // Payment Models
-Additional Elements for B3
+// Additional Elements for B3
 transportation_missed_appointments [label="Transportation-Related Missed Appointments"];
 clinic_transportation_assistance [label="Clinic Transportation Assistance"];
 primary_care_attendance [label="Primary Care Appointment Attendance"];
@@ -102,7 +102,7 @@ emergency_care_delays -> ed_crowding [label="+ delay"];
  hospital_beds -> staffed_beds [label="+"]; // Physical hospital beds can only be used as inpatient capacity when enough staff are available to operate them.
 nursing_workforce_availability -> staffed_beds [label="+"]; // More available nurses can help increase staffed bed capacity.
 staffed_beds -> admitted_boarding [label="-"]; // More staffed inpatient beds can reduce the number of admitted patients waiting for an inpatient bed in the ED.
-admitted_boarding -> ed_crowding [label="+"]; More admitted patients boarding in the ED can increase crowding by occupying emergency department spaces.
+admitted_boarding -> ed_crowding [label="+"]; // More admitted patients boarding in the ED can increase crowding by occupying emergency department spaces.
 
 // Shared ED Patient Flow Connections
 
@@ -301,7 +301,7 @@ subgraph cluster_R5 {
     ed_crowding;
     nursing_workforce_availability;
     staffed_beds;
-    admitted_boarding:
+    admitted_boarding;
 
     // When the emergency department becomes overcrowded,
     // hospitals may try to bring in more nurses or reassign staff.
@@ -312,7 +312,7 @@ subgraph cluster_R5 {
     // emergency department crowding.
 
     // This is a balancing loop because it has
-    // two positive arrows and one negative arrow.
+    // three positive arrows and one negative arrow.
 
     // There may be a delay because finding or reassigning
     // nurses takes time. If there is a nursing shortage,

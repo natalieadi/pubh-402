@@ -50,6 +50,10 @@ primary_care_clinician_workload [label="Primary Care Clinician Workload"]; // Cu
 
   // Chelsea - Element for R5
   ed_crowding [label="Emergency Department Crowding"]; // Infrastructure
+// Additional elements to connect the shared ED system
+ed_throughput [label="ED Patient Throughput (Treatment, Discharge, and Transfer)"];
+admitted_boarding [label="Admitted Patients Boarding in the ED"];
+staffed_beds [label="Staffed Inpatient Bed Capacity"];
 
 // Natalie - R1 Causal Links
 
@@ -84,6 +88,10 @@ emergency_care_delays -> ed_crowding [label="+ delay"];
   clinic_transportation_assistance -> transportation_access [label="+"];
   transportation_access -> primary_care_attendance [label="+"];
   primary_care_attendance -> transportation_missed_appointments [label="-"];
+// More transportation barriers can contribute to missed
+// appointments. Clinics may respond by offering assistance.
+// Better transportation access can improve attendance,
+// which can reduce transportation-related missed appointments.
   federal_regulatory_requirements-> emergency_access [label="+"]; // Federal regulations such as EMTALA require covered emergency departments to provide medical screening and necessary stabilizing treatment. This relationship represents legal access obligations, not necessarily greater emergency department capacity.
   prescription_drug_spending -> drug_formulary_restrictions [label="+ delay"]; // When prescription drug spending increases, insurers may add more restrictions to help control costs.
   drug_formulary_restrictions -> prescription_drug_spending [label="-"]; // More restrictions can reduce spending on certain medications by limiting which drugs insurance plans cover.
@@ -91,7 +99,24 @@ emergency_care_delays -> ed_crowding [label="+ delay"];
   // Chelsea - Causal Links for R5
   ed_crowding -> nursing_workforce_availability [label="+ delay"]; // More ED crowding may lead the hospital to try to bring in or reassign nurses, but this takes time.
  nursing_workforce_availability -> hospital_beds [label="+"]; // More available nurses can help the hospital staff more beds.
-hospital_beds -> ed_crowding [label="-"]; // More available hospital beds can help reduce ED crowding.
+ hospital_beds -> staffed_beds [label="+"]; // Physical hospital beds can only be used as inpatient capacity when enough staff are available to operate them.
+nursing_workforce_availability -> staffed_beds [label="+"]; // More available nurses can help increase staffed bed capacity.
+staffed_beds -> admitted_boarding [label="-"]; // More staffed inpatient beds can reduce the number of admitted patients waiting for an inpatient bed in the ED.
+admitted_boarding -> ed_crowding [label="+"]; More admitted patients boarding in the ED can increase crowding by occupying emergency department spaces.
+
+// Shared ED Patient Flow Connections
+
+emergency_access -> ed_throughput [label="+"]; // Better emergency care access and capacity can support the assessment and treatment of patients.
+
+health_it_interoperability -> ed_throughput [label="+"]; // Better information sharing can help support patient movement through the emergency department.
+
+ed_throughput -> ed_crowding [label="-"]; // Faster patient throughput through treatment, discharge, or transfer can help reduce ED crowding.
+
+admitted_boarding -> emergency_care_delays [label="+"]; // Admitted patients waiting for inpatient beds can contribute to delays and reduce space available for other ED patients.
+
+// Primary Care Connection to ED Demand
+
+primary_capacity -> ed_crowding [label="-"]; // Greater primary care capacity may reduce some avoidable ED visits by allowing patients to receive care outside the emergency department. This is an indirect relationship. The primary care connection is indirect because not all emergency department visits can be prevented through increased primary care access.
 
 
 // --- Loop callouts ---
@@ -180,6 +205,12 @@ subgraph cluster_R1 {
 
     // Research on physician burnout and turnover:
     // https://pubmed.ncbi.nlm.nih.gov/28233221/
+
+    // The research supports the connection between
+    // clinician workload, burnout, and staff turnover.
+    // This helps explain why increased workload can
+    // contribute to fewer available primary care clinicians.
+
   }
 
   // B3 - Evelyn
@@ -195,9 +226,7 @@ subgraph cluster_R1 {
     clinic_transportation_assistance;
     transportation_access;
     primary_care_attendance;
-}
 
-  //
   // More transportation barriers can lead to missed appointments.
   // Clinics may respond by offering transportation assistance.
   // Transportation assistance can improve appointment attendance.
@@ -212,6 +241,10 @@ subgraph cluster_R1 {
   //
   // Transportation intervention review (2022)
   // https://pmc.ncbi.nlm.nih.gov/articles/PMC9026972/
+    // The research discusses transportation barriers
+    // and their relationship with healthcare access.
+    // These sources support the importance of transportation
+    // access, while the clinic response depends on local resources.
   }
 
  // R4 - Kelly
@@ -267,12 +300,15 @@ subgraph cluster_R5 {
 
     ed_crowding;
     nursing_workforce_availability;
-    hospital_beds;
+    staffed_beds;
+    admitted_boarding:
 
     // When the emergency department becomes overcrowded,
     // hospitals may try to bring in more nurses or reassign staff.
     // More available nurses can help hospitals staff more beds.
-    // More available hospital beds can help reduce
+    // More staffed inpatient beds can reduce admitted patients
+    // waiting for an inpatient bed in the ED.
+    // Fewer admitted patients boarding in the ED can reduce
     // emergency department crowding.
 
     // This is a balancing loop because it has
@@ -288,6 +324,11 @@ subgraph cluster_R5 {
 
     // Morley et al. (2018)
     // https://pmc.ncbi.nlm.nih.gov/articles/PMC6117060/
+    // These sources discuss ED boarding, crowding,
+    // and the importance of hospital capacity and patient flow.
+    // The loop shows how staffing and available inpatient beds
+    // can affect the number of admitted patients boarding in the ED.
+
 }
 
 // ----------------------------------------------------------------------

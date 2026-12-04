@@ -331,6 +331,8 @@ subgraph cluster_R5 {
 
 }
 
+} 
+
 // ----------------------------------------------------------------------
  // MODULE 4 - ELEMENT RECONSIDERATION
  // Team 6 | Section 51

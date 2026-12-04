@@ -231,9 +231,13 @@ subgraph cluster_R1 {
   // Clinics may respond by offering transportation assistance.
   // Transportation assistance can improve appointment attendance.
   // Better attendance reduces missed appointments.
-  //
+ 
   // This is a balancing loop because it has one negative arrow.
-  // The clinic response is conditional and needs further evidence.
+
+ // The clinic response is not automatic. Clinics need enough
+ // funding and resources to offer transportation assistance.
+ // The delay represents the time it may take for clinics
+ // to recognize the problem and provide assistance.
 
   // Research for B3
   // Syed et al. (2013)
@@ -247,7 +251,7 @@ subgraph cluster_R1 {
     // access, while the clinic response depends on local resources.
   }
 
- // R4 - Kelly
+ // B4 - Kelly
 subgraph cluster_R4 {
 
   label="B4 Balancing: Prescription Drug Spending and Restrictions";
@@ -275,7 +279,7 @@ subgraph cluster_R4 {
   // This loop assumes insurers respond to higher
   // prescription drug spending by changing their formularies.
 
-  // RESEARCH FOR R4
+  // RESEARCH FOR B4
 
   // Happe et al. (2014)
   // Research found that formulary restrictions can
@@ -314,9 +318,10 @@ subgraph cluster_R5 {
     // This is a balancing loop because it has
     // three positive arrows and one negative arrow.
 
-    // There may be a delay because finding or reassigning
-    // nurses takes time. If there is a nursing shortage,
-    // the hospital may not be able to respond.
+   // There may be a delay because finding or reassigning
+   // nurses takes time. This response is not guaranteed.
+   // If there is a nursing shortage, the hospital may not
+   // be able to add enough staff to open more inpatient beds.
 
     // RESEARCH FOR R5
     // AHRQ - Emergency Department Boarding Summit Report
